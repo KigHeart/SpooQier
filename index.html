@@ -11,10 +11,37 @@
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:65px}.hero-art{min-height:390px}.grid3{grid-template-columns:1fr}.visual-grid,.sim{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.navlinks{display:none}.creator{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.wrap{width:min(100% - 30px,1180px)}section{padding:75px 0}.hero{min-height:auto}.hero h1{font-size:4rem}.hero-art{min-height:310px}.orbit-label{font-size:.62rem}.steps{grid-template-columns:1fr}.metric-row{grid-template-columns:1fr 1fr 1fr}.visual-card{padding:16px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* Material-resolved research environment */
+.material-section{background:linear-gradient(180deg,#080b1b,#10162b 48%,#080b1b);overflow:hidden}
+.material-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:18px;align-items:start}
+.material-list{display:grid;gap:9px;position:sticky;top:24px}
+.material-choice{width:100%;text-align:left;border:1px solid #ffffff1c;border-radius:14px;background:#0b1225;color:var(--ink);padding:15px;cursor:pointer;transition:.25s}
+.material-choice:hover,.material-choice[aria-pressed=true]{border-color:var(--cyan);background:#14213a;transform:translateX(4px)}
+.material-choice strong{display:block;font-size:.91rem}.material-choice small{color:var(--muted);display:block;margin-top:4px}
+.material-detail{border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#151e38,#0a1124);padding:24px;min-height:620px}
+.material-detail h3{font-size:1.55rem;margin:7px 0}.material-meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 18px}
+.material-meta span{font-size:.68rem;border:1px solid #ffffff22;border-radius:99px;padding:5px 9px;color:#c8d4ef}
+.bundle-stage{border:1px solid #ffffff16;background:radial-gradient(ellipse at center,#1b2850,#090f20 72%);border-radius:17px;padding:10px;overflow:hidden}
+.bundle-stage svg{width:100%;display:block;transform:scale(var(--bundle-zoom,1));transform-origin:50% 52%;transition:transform .18s ease-out}
+.bundle-caption{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#9ba8c7;font-size:.72rem;margin:8px 2px}
+.bundle-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.bundle-info article{background:#080e20;border:1px solid #ffffff12;border-radius:13px;padding:13px}
+.bundle-info b{display:block;color:var(--cyan);font-size:.78rem;margin-bottom:5px}.bundle-info p{font-size:.79rem;color:var(--muted);margin:0}
+.evidence{border-left:3px solid var(--green);padding:12px 15px;background:#8af0c10c;margin-top:14px;font-size:.8rem;color:#c5d3e9}
+.evidence.pending{border-color:var(--gold);background:#ffd36a0b}
+.crosswalk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.crosswalk article{border:1px solid #ffffff18;border-radius:15px;padding:15px;background:#10182e}
+.crosswalk b{color:var(--violet);font-size:.8rem}.crosswalk p{font-size:.76rem;color:var(--muted);margin:7px 0 0}
+.research-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:16px}
+.research-flow div{padding:11px 8px;border:1px solid #ffffff18;border-radius:10px;text-align:center;font-size:.72rem;color:#d5e0f8;background:#0b1225}
+@media(max-width:850px){.material-layout{grid-template-columns:1fr}.material-list{position:relative;top:auto;grid-template-columns:repeat(2,1fr)}.crosswalk{grid-template-columns:repeat(2,1fr)}.research-flow{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.material-list{grid-template-columns:1fr}.bundle-info{grid-template-columns:1fr}.material-detail{padding:15px}}
+
 </style>
 </head>
 <body>
-<header class="wrap nav"><a class="brand" href="#top">Spoo<b>Q</b>ier<span style="color:var(--violet)">.</span></a><nav class="navlinks"><a href="#architecture">Architecture</a><a href="#topology">Topology</a><a href="#chip">The chip</a><a href="#simulator">State lab</a></nav><a class="nav-cta" href="#research">Explore the concept <span>↗</span></a></header>
+<header class="wrap nav"><a class="brand" href="#top">Spoo<b>Q</b>ier<span style="color:var(--violet)">.</span></a><nav class="navlinks"><a href="#architecture">Architecture</a><a href="#topology">Topology</a><a href="#materials">Materials & bundles</a><a href="#chip">The chip</a><a href="#simulator">State lab</a></nav><a class="nav-cta" href="#research">Explore the concept <span>↗</span></a></header>
 <main id="top">
 <section class="wrap hero">
 <div><div class="eyebrow">A proposed quantum-state architecture</div><h1>Quantum states.<br><span class="gradient">In motion.</span></h1><p>SpooQier explores a new design space for programmable quantum systems: entangled sections, engineered superposition and topology-aware state control.</p><div class="actions"><a class="btn primary" href="#architecture">Explore the architecture ↘</a><a class="btn" href="#chip">Inside SpooQier</a></div><div class="hero-note">CONCEPTUAL CHIP ARCHITECTURE · QUANTUM MATERIALS · GEOMETRIC CONTROL</div></div>
@@ -46,6 +73,62 @@
 </div>
 <div class="notice"><strong>Mathematical care:</strong> X = T² × S² × S¹ × S² is an illustrative product manifold, not a measured property of a particular material. Its homotopy groups classify maps into that assumed space; band topology requires the actual Bloch Hamiltonian, occupied-state bundle and symmetry constraints.</div>
 </div></section>
+
+<section id="materials" class="material-section"><div class="wrap">
+<div class="section-head fade"><div class="eyebrow">03 / Material-resolved quantum geometry</div><h2>Follow the material.<br><span class="gradient">Reveal its bundles.</span></h2><p>Choose a physical platform. The geometric picture changes with its degrees of freedom, symmetry, chemistry and experimentally accessible controls. Scroll through the section: the bundle geometry moves forward as the material model comes into focus.</p></div>
+<div class="material-layout fade">
+<div class="material-list" role="tablist" aria-label="Material systems">
+<button class="material-choice" role="tab" aria-selected="true" aria-pressed="true" data-material="snse"><strong>01 · (SnSe)₁.₁₆(NbSe₂)</strong><small>Ferroelectric metal · primary system</small></button>
+<button class="material-choice" role="tab" aria-selected="false" aria-pressed="false" data-material="oxide"><strong>02 · Oxide 2DEG</strong><small>Polar order · magnetism · transport</small></button>
+<button class="material-choice" role="tab" aria-selected="false" aria-pressed="false" data-material="hzo"><strong>03 · Hf₀.₅Zr₀.₅O₂</strong><small>Ferroelectric CMOS oxide</small></button>
+<button class="material-choice" role="tab" aria-selected="false" aria-pressed="false" data-material="sb"><strong>04 · Si:¹²³Sb</strong><small>High-spin nuclear qudit</small></button>
+<button class="material-choice" role="tab" aria-selected="false" aria-pressed="false" data-material="sige"><strong>05 · Si/SiGe</strong><small>Spin–valley quantum wells</small></button>
+</div>
+<div class="material-detail" id="materialDetail" role="tabpanel">
+<div class="eyebrow" id="mStatus">PRIMARY MATERIAL · EXPERIMENTALLY REPORTED</div>
+<h3 id="mTitle">(SnSe)₁.₁₆(NbSe₂)</h3>
+<p class="muted" id="mSummary">A natural van der Waals misfit superlattice in which in-plane ferroelectricity coexists with a high-density metallic channel.</p>
+<div class="material-meta" id="mMeta"><span>In-plane polarization</span><span>Metallic channel</span><span>Superconducting below ~3.25 K</span><span>Tc up to 383 K</span></div>
+<div class="bundle-stage" id="bundleStage">
+<svg id="bundleSvg" viewBox="0 0 720 390" role="img" aria-label="Vector bundle schematic over a parameter-space base with three local fibres and connection paths">
+<defs><linearGradient id="fibA"><stop stop-color="#55e6ef"/><stop offset="1" stop-color="#237eaa"/></linearGradient><linearGradient id="fibB"><stop stop-color="#b79aff"/><stop offset="1" stop-color="#7252ba"/></linearGradient><linearGradient id="fibC"><stop stop-color="#ffad87"/><stop offset="1" stop-color="#b95670"/></linearGradient></defs>
+<ellipse cx="360" cy="278" rx="260" ry="63" fill="#172443" stroke="#6077aa" stroke-width="2"/>
+<ellipse cx="360" cy="278" rx="260" ry="63" fill="none" stroke="#8b9cc7" stroke-dasharray="5 8"/>
+<path d="M100 278 Q360 95 620 278" fill="none" stroke="#7f91bd" stroke-width="1.5" stroke-dasharray="4 7"/>
+<g id="fibres" stroke-width="3" fill="none">
+<path d="M170 255V106 M170 255L195 119 M170 255L145 119" stroke="url(#fibA)"/>
+<path d="M360 215V55 M360 215L390 75 M360 215L330 75" stroke="url(#fibB)"/>
+<path d="M550 255V106 M550 255L575 119 M550 255L525 119" stroke="url(#fibC)"/>
+<path d="M170 106 Q265 18 360 55 Q455 18 550 106" stroke="#e1e8ff" stroke-dasharray="7 8" opacity=".75"/>
+</g>
+<g fill="#dffaff"><circle cx="170" cy="255" r="6"/><circle cx="360" cy="215" r="6"/><circle cx="550" cy="255" r="6"/></g>
+<g font-family="ui-monospace,monospace" font-size="15" fill="#e9edff"><text x="132" y="91" id="fLabelA">E₁(k)</text><text x="322" y="39" id="fLabelB">E₂(k)</text><text x="512" y="91" id="fLabelC">E₃(k)</text><text x="154" y="300">k, P</text><text x="342" y="250">λ</text><text x="530" y="300">B, E</text><text x="286" y="365" fill="#aebddd">BASE SPACE X  ·  LOCAL FIBRES  ·  PARALLEL TRANSPORT</text></g>
+<g stroke="#55e6ef" stroke-width="2" fill="none"><path d="M205 135Q265 75 320 94" stroke-dasharray="4 5"/><path d="M312 87L321 94 310 99"/></g>
+<g stroke="#ffb28c" stroke-width="2" fill="none"><path d="M400 94Q455 75 515 135" stroke-dasharray="4 5"/><path d="M506 127L515 135 503 137"/></g>
+</svg>
+<div class="bundle-caption"><span id="bundleCaption">Schematic fibres over a material-dependent control base</span><span>Illustrative geometry · not measured band data</span></div>
+</div>
+<div class="bundle-info">
+<article><b>Physical degrees of freedom</b><p id="mDof">Layer-resolved Sn/Se and Nb/Se orbitals; polar displacement; spin–orbit-coupled metallic states; superconducting order at low temperature.</p></article>
+<article><b>Bundle construction</b><p id="mBundle">Local Bloch eigenspaces form band bundles only on regions where the selected bands remain spectrally isolated. A metal does not generally provide a globally isolated occupied-band bundle.</p></article>
+<article><b>Quantum chemistry bridge</b><p id="mChem">Crystal stoichiometry, misfit stacking, bonding, orbital hybridisation, phonons and polarization-dependent charge redistribution determine the microscopic Hamiltonian.</p></article>
+<article><b>Quantum information bridge</b><p id="mInfo">Candidate encoded sectors must be identified and coherently addressable; entanglement is evaluated from a defined subsystem partition, not inferred from band topology.</p></article>
+</div>
+<div class="evidence pending" id="mEvidence"><strong>Data boundary:</strong> ferroelectricity and metallicity are experimentally reported. The material-specific Bloch bundle, Berry curvature, Wilson loops and topological indices still require a validated spin–orbit-coupled Wannier Hamiltonian and symmetry analysis.</div>
+<div class="formula" id="mEquation">H(k, P, B) → spectral projectors Pₙ(k, P, B) → local vector bundles Eₙ</div>
+</div>
+</div>
+<div class="section-head fade" style="margin-top:65px;margin-bottom:20px"><div class="eyebrow">The cross-disciplinary engine</div><h2 style="font-size:clamp(1.9rem,3.4vw,3rem)">Chemistry → Hamiltonian → geometry → information.</h2><p>These are not separate topics. They form one computational and experimental chain.</p></div>
+<div class="crosswalk">
+<article><b>01 · Quantum chemistry</b><p>Composition, oxidation states, bonding, crystal fields, orbital character, defects, phonons and interface reconstruction.</p></article>
+<article><b>02 · Quantum physics</b><p>Many-body Hamiltonians, spin–orbit coupling, superconductivity, polarization, symmetry and quantum transport.</p></article>
+<article><b>03 · Differential geometry</b><p>Eigenbundles, projectors, Berry connections, curvature, Wilson loops, holonomy and characteristic classes.</p></article>
+<article><b>04 · Quantum information</b><p>Qubit/qudit encoding, coherent control, density matrices, entanglement witnesses, fidelity and error channels.</p></article>
+</div>
+<div class="research-flow"><div>Crystal structure + chemistry</div><div>DFT / many-body model</div><div>Wannier Hamiltonian</div><div>Bundle + quantum metrics</div><div>Control + tomography</div></div>
+<div class="notice"><strong>Important:</strong> a vector bundle is not established by drawing a sphere or torus. For a crystal, we need the Bloch Hamiltonian and a spectrally isolated subspace over a stated base. For a metal, Fermi-surface and locally isolated band bundles may be the correct objects; a global occupied-band bundle cannot be assumed. For a spin qudit, the relevant bundle is instead built from eigenstates of its field-dependent finite-dimensional Hamiltonian.</div>
+</div></section>
+
 <section id="chip" class="wrap"><div class="section-head fade"><div class="eyebrow">03 / Device concept</div><h2>A chip designed<br><span class="gradient">around state control.</span></h2><p>A conceptual photonic–electronic hybrid package. The drawing identifies functional regions and routing ideas; it is an architectural illustration, not a fabrication-ready layout or a claim of demonstrated performance.</p></div>
 <div class="chip-wrap fade"><svg viewBox="0 0 1000 570" role="img" aria-label="Isometric conceptual SpooQier quantum chip package with control routing and three quantum sections">
 <defs><linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39456c"/><stop offset=".55" stop-color="#1d2949"/><stop offset="1" stop-color="#101a34"/></linearGradient><linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6b78a6"/><stop offset="1" stop-color="#252f55"/></linearGradient><linearGradient id="metal"><stop stop-color="#9ff8f2"/><stop offset=".5" stop-color="#62b6ce"/><stop offset="1" stop-color="#d2b4ff"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="12"/></filter></defs>
@@ -84,6 +167,34 @@
 <section class="wrap"><div class="creator fade"><div><div class="eyebrow">Created by</div><h2>Kiprop Yego</h2><p class="muted" style="margin:0">Concept, research direction and architecture · SpooQier</p></div><div><span class="pill">Quantum materials</span><span class="pill">Section entanglement</span><span class="pill">Topological state control</span><span class="pill">Quantum engineering</span></div></div></section>
 </main>
 <footer class="wrap footer"><span>© <span id="year"></span> SpooQier · Created by Kiprop Yego</span><span>Research concept · Mathematical models are illustrative unless explicitly stated otherwise.</span><a href="https://github.com/KigHeart/SpooQier" target="_blank" rel="noreferrer">GitHub ↗</a></footer>
+
+<script>
+const materialData={
+snse:{status:"PRIMARY MATERIAL · EXPERIMENTALLY REPORTED",title:"(SnSe)₁.₁₆(NbSe₂)",summary:"A natural van der Waals misfit superlattice in which in-plane ferroelectricity coexists with a high-density metallic channel.",meta:["In-plane polarization","Metallic channel","Tc ≈ 3.25 K","Curie temperature up to 383 K"],dof:"Layer-resolved Sn/Se and Nb/Se orbitals; polar displacement; spin–orbit-coupled metallic states; superconducting order at low temperature.",bundle:"Local Bloch eigenspaces form band bundles only on regions where selected bands remain spectrally isolated. A metal does not generally provide a globally isolated occupied-band bundle.",chem:"Crystal stoichiometry, misfit stacking, bonding, orbital hybridisation, phonons and polarization-dependent charge redistribution determine the microscopic Hamiltonian.",info:"Candidate encoded sectors must be identified and coherently addressable; entanglement is evaluated from a defined subsystem partition, not inferred from band topology.",evidence:"Ferroelectricity, metallicity and superconductivity are experimentally reported. Material-specific Bloch bundles, Berry curvature, Wilson loops and topological indices require a validated spin–orbit-coupled Wannier Hamiltonian and symmetry analysis.",eq:"H(k, P, B) → spectral projectors Pₙ(k, P, B) → local vector bundles Eₙ",labels:["Eₙb(k)","Eₙb(P)","Eₙb(B)"],caption:"Band subspaces over momentum, polarization and field coordinates"},
+oxide:{status:"EXPERIMENTALLY REPORTED · OXIDE 2DEG",title:"Ferroelectric / magnetic oxide 2DEG",summary:"An oxide-based two-dimensional electron gas with coupled polar displacements, magnetism and electrically controlled magnetotransport.",meta:["2D electron gas","Ferroelectric coupling","Anomalous Hall effect","Magnetoresistance"],dof:"Interfacial Ti 3d-derived conduction states, polar Ti–O displacements, magnetic order and Rashba spin–orbit coupling.",bundle:"A spinor band bundle can be constructed from an interface-specific Hamiltonian H(k∥, P, M). The relevant rank and topology depend on magnetic symmetry and band isolation.",chem:"LaAlO₃/EuTiO₃/CaTiO₃ and related oxide interfaces require explicit termination, oxygen stoichiometry, Ti valence, octahedral rotations and interfacial reconstruction.",info:"Potential spin–orbit and magnetic control channels; a qubit or qudit encoding is not established by the reported Hall response and must be separately engineered.",evidence:"The coexistence and polarization control of magnetotransport are reported experimentally. A material- and interface-specific Berry bundle and its invariants must be calculated from the actual heterostructure Hamiltonian.",eq:"H₂DEG(k∥, P, M) → Pocc(k∥) → Eocc → F, Ω, Wilson loop",labels:["E↑(k∥)","E↓(k∥)","Eocc(k∥)"],caption:"Spinor subspaces over in-plane momentum and polar/magnetic controls"},
+hzo:{status:"EXPERIMENTALLY REPORTED · FERROELECTRIC OXIDE",title:"Hf₀.₅Zr₀.₅O₂ (HZO)",summary:"A hafnia-based ferroelectric thin film whose polar orthorhombic phase can be stabilised by composition, strain, thickness and interface engineering.",meta:["CMOS-compatible oxide","Polar orthorhombic phases","Interface-sensitive","Ferroelectric switching"],dof:"Hf/Zr d-derived conduction states, O 2p valence states, polar lattice modes, oxygen vacancies, domain walls and electrode/interface states.",bundle:"For insulating, gapped phase regions, occupied valence-band bundles over the Brillouin zone are well-defined. Compare polar and centrosymmetric phases; topology is not presumed nontrivial.",chem:"Hf:Zr ratio, oxygen coordination, vacancy chemistry, polymorph energetics, electrode termination and interfacial charge transfer control phase stability and switching.",info:"A ferroelectric gate or memory layer can provide nonvolatile electrostatic control for a separate quantum device; HZO itself is not a demonstrated qubit material.",evidence:"Ferroelectric orthorhombic HZO films and interface-stabilisation strategies are experimentally reported. Topological indices and device-specific quantum-control performance need explicit calculations and measurements.",eq:"Hphase(k; x, strain, t, interface) → Pocc(k) → Berry curvature / Chern or Z₂ (if symmetry permits)",labels:["Eval(k)","Econd(k)","Eocc(k)"],caption:"Valence/conduction bundles across phase, strain and interface controls"},
+sb:{status:"EXPERIMENTALLY DEMONSTRATED · QUANTUM INFORMATION",title:"Si:¹²³Sb donor qudit",summary:"A single antimony donor in silicon provides a high-spin nuclear degree of freedom coupled to a donor electron, with demonstrated electric and magnetic control.",meta:["Nuclear spin I = 7/2","Nuclear dimension d = 8","Electron–nuclear space d = 16","Electric + magnetic control"],dof:"Electron spin S = 1/2, ¹²³Sb nuclear spin I = 7/2, hyperfine interaction, nuclear quadrupole coupling, strain and local electric/magnetic fields.",bundle:"Construct eigenstate bundles of the 16×16 electron–nuclear Hamiltonian over a control base such as (B, E, strain). Degeneracies and gaps determine whether individual eigenbundles or grouped subspaces are smooth.",chem:"Donor species, isotope, substitutional site, silicon isotope purity, local strain, donor wavefunction and electrostatic confinement determine hyperfine and quadrupole parameters.",info:"A physical d=8 nuclear qudit and d=16 combined electron–nuclear Hilbert space are experimentally established. Logical encodings, leakage channels and process tomography belong in the information layer.",evidence:"The 16-dimensional electron–nuclear space and electric/magnetic navigation have been demonstrated. The control-space Berry curvature and holonomies are calculable from the calibrated Hamiltonian; they are not asserted here as measured topological invariants.",eq:"H = γₑ B·S − γₙ B·I + A S·I + H_Q(E, strain) → eigenbundles over (B,E)",labels:["|ψ₁(B,E)⟩","|ψ₈(B,E)⟩","|ψ₁₆(B,E)⟩"],caption:"Finite-dimensional eigenstate bundles over electric and magnetic controls"},
+sige:{status:"EXPERIMENTALLY ESTABLISHED · SPIN QUBIT PLATFORM",title:"Si/SiGe quantum well",summary:"A strained silicon quantum well hosts gate-defined electron spins. Valley splitting and interface disorder are central materials constraints.",meta:["Gate-defined spin qubits","Valley degree of freedom","Si/Ge interface chemistry","CMOS process relevance"],dof:"Conduction-band valleys, electron spin, orbital dot states, interface steps, alloy disorder, strain and gate-defined confinement.",bundle:"Use a multivalley effective-mass or atomistic tight-binding Hamiltonian. Eigenbundles over gate voltage, magnetic field and dot position can reveal avoided crossings, valley mixing and geometric response.",chem:"Ge concentration fluctuations, interface steps, alloy composition, oxidation and strain determine valley splitting and disorder; atomistic interface chemistry is essential.",info:"Spin qubit control is established. Valley/orbital leakage, shuttling and multi-dot exchange must be included in realistic channel and entanglement models.",evidence:"Spin qubits in Si/SiGe and strong sensitivity of valley splitting to atomic-scale disorder are experimentally established. Bundle geometry must be calculated for a specific device and measured parameter range.",eq:"H = Hvalley + Hspin + Horbital + Hint + Hgate → eigenbundles over (Vg, B, rdot)",labels:["E−valley(k)","E+valley(k)","Espin,valley"],caption:"Multivalley eigenstates over gate, field and dot-position controls"}
+};
+function showMaterial(key){
+ const d=materialData[key];if(!d)return;
+ document.querySelectorAll(".material-choice").forEach(b=>{const on=b.dataset.material===key;b.setAttribute("aria-pressed",on);b.setAttribute("aria-selected",on)});
+ const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+ set("mStatus",d.status);set("mTitle",d.title);set("mSummary",d.summary);set("mDof",d.dof);set("mBundle",d.bundle);set("mChem",d.chem);set("mInfo",d.info);set("mEvidence",d.evidence);set("mEquation",d.eq);set("bundleCaption",d.caption);
+ document.getElementById("mMeta").innerHTML=d.meta.map(x=>"<span>"+x+"</span>").join("");
+ document.getElementById("mEvidence").className="evidence"+(key==="snse"||key==="oxide"||key==="hzo"?" pending":"");
+ document.getElementById("bundleSvg").querySelector("#fLabelA").textContent=d.labels[0];
+ document.getElementById("bundleSvg").querySelector("#fLabelB").textContent=d.labels[1];
+ document.getElementById("bundleSvg").querySelector("#fLabelC").textContent=d.labels[2];
+}
+document.querySelectorAll(".material-choice").forEach(b=>b.addEventListener("click",()=>showMaterial(b.dataset.material)));
+showMaterial("snse");
+const stage=document.getElementById("bundleStage"),matSection=document.getElementById("materials");
+let scrollTick=false;
+function zoomBundles(){const r=matSection.getBoundingClientRect(),vh=window.innerHeight;const p=Math.max(0,Math.min(1,(vh-r.top)/(vh+r.height)));const zoom=1+Math.sin(p*Math.PI)*.24;stage.style.setProperty("--bundle-zoom",zoom.toFixed(3));scrollTick=false}
+window.addEventListener("scroll",()=>{if(!scrollTick){requestAnimationFrame(zoomBundles);scrollTick=true}},{passive:true});window.addEventListener("resize",zoomBundles);zoomBundles();
+</script>
+
 <script>
 const $=id=>document.getElementById(id);
 const deg=x=>Number(x)*Math.PI/180;

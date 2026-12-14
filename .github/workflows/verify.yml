@@ -1,0 +1,38 @@
+name: SpooQier verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test numerical core
+        run: cargo test --manifest-path engine/Cargo.toml
+
+  website-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check inline JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text()
+          scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.S)
+          if not scripts:
+              raise SystemExit("No inline scripts found")
+          for i, script in enumerate(scripts):
+              Path(f"/tmp/spooqier-{i}.js").write_text(script)
+          print(f"Extracted {len(scripts)} inline scripts")
+          PY
+          for file in /tmp/spooqier-*.js; do node --check "$file"; done

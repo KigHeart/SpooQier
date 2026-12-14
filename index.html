@@ -7,7 +7,7 @@
 <title>SpooQier — Inside the chip</title>
 <style>
 :root{--night:#070b18;--ink:#f5f7ff;--muted:#a6b2cf;--cyan:#8df4f0;--blue:#76aaff;--violet:#b8a0ff;--rose:#ff9eb8;--gold:#f6d99a;--glass:rgba(167,211,255,.12);--line:rgba(207,231,255,.22)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--night)}body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}.grain{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");mix-blend-mode:screen}.topbar{position:fixed;z-index:20;top:0;left:0;width:100%;padding:20px clamp(20px,5vw,76px);display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(7,11,24,.75),transparent);pointer-events:none}.brand{pointer-events:auto;font-weight:850;letter-spacing:-.07em;font-size:1.35rem}.brand span{color:var(--cyan)}.topmeta{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#c2cee7}.progress{position:fixed;z-index:21;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--rose));box-shadow:0 0 16px var(--cyan)}#crystalScene{position:fixed;inset:0;z-index:0;pointer-events:none}#crystalScene canvas{display:block;width:100%;height:100%}.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(64,104,170,.12),transparent 48%),linear-gradient(180deg,rgba(7,11,24,.05),rgba(7,11,24,.48))}.story{position:relative;z-index:2}.chapter{min-height:112vh;display:flex;align-items:center;padding:12vh clamp(22px,9vw,140px);position:relative}.chapter .copy{width:min(440px,44vw);padding:24px 26px;border:1px solid rgba(205,232,255,.2);border-radius:18px;background:linear-gradient(135deg,rgba(169,218,255,.11),rgba(120,126,205,.045));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 22px 80px rgba(0,0,0,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.chapter.right{justify-content:flex-end}.chapter.center{justify-content:center;text-align:center;min-height:105vh}.chapter.center .copy{width:min(650px,80vw)}.chapter.first{min-height:115vh;align-items:flex-end;padding-bottom:12vh}.eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);font-weight:750}.chapter h1,.chapter h2{letter-spacing:-.075em;line-height:.98;margin:15px 0 18px;font-weight:600}.chapter h1{font-size:clamp(3.3rem,7.4vw,7.8rem);max-width:760px}.chapter h2{font-size:clamp(2.5rem,5.4vw,5.4rem)}.chapter p{color:#c1cce2;font-size:clamp(.95rem,1.2vw,1.1rem);max-width:570px}.first .copy{width:min(390px,34vw);padding:18px 20px;background:linear-gradient(110deg,rgba(7,13,29,.58),rgba(7,13,29,.28));border-color:rgba(202,237,255,.10);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}.first h1{font-size:clamp(2.5rem,4.2vw,4.6rem);margin:10px 0 12px}.first p{font-size:.92rem;line-height:1.5}.first .eyebrow{font-size:.58rem}.subline{font-size:.72rem!important;letter-spacing:.16em;text-transform:uppercase;color:#a8bad8!important}.scrollhint{display:inline-flex;gap:12px;align-items:center;margin-top:22px;color:#d4e3f8;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase}.scrollhint i{display:inline-block;width:35px;height:1px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}.equation{margin-top:18px;padding:14px 16px;border-radius:12px;background:rgba(4,9,22,.48);border:1px solid rgba(191,223,255,.15);font:clamp(.92rem,1.5vw,1.15rem) Georgia,serif;color:#d9eaff;overflow-wrap:anywhere}.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.tagrow span{border:1px solid rgba(190,224,255,.22);border-radius:30px;padding:5px 10px;color:#c4d4ed;font-size:.68rem;background:rgba(158,201,255,.06)}.chapter-no{position:absolute;bottom:35px;left:clamp(22px,5vw,76px);font-size:.65rem;letter-spacing:.18em;color:#7183a7}.chapter.right .chapter-no{left:auto;right:clamp(22px,5vw,76px)}.end{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 25px}.end .copy{width:min(680px,90vw);padding:38px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(140deg,rgba(146,213,255,.14),rgba(174,135,255,.08),rgba(255,160,190,.07));backdrop-filter:blur(20px);box-shadow:inset 0 1px rgba(255,255,255,.2),0 30px 90px #0005}.end h2{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.07em;line-height:.98;margin:14px 0}.end p{color:var(--muted)}.end a{display:inline-block;margin-top:18px;padding:12px 18px;border-radius:99px;border:1px solid rgba(173,227,255,.4);background:rgba(129,206,255,.1);font-size:.8rem}.footnote{position:relative;z-index:2;padding:20px clamp(20px,5vw,76px) 35px;color:#7e8eae;font-size:.7rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.fallback{position:fixed;inset:0;z-index:1;display:none;place-items:center}.fallback .poly{width:min(48vw,420px);aspect-ratio:1;clip-path:polygon(50% 0,91% 22%,100% 68%,62% 100%,12% 82%,0 34%);background:linear-gradient(135deg,rgba(141,244,240,.28),rgba(118,170,255,.12),rgba(184,160,255,.28));border:1px solid #fff;filter:drop-shadow(0 0 35px #8df4f066)}@media(max-width:700px){.topmeta{display:none}.chapter{min-height:100vh;padding:14vh 18px 12vh;align-items:flex-end}.chapter .copy{width:min(100%,500px);padding:20px;background:linear-gradient(135deg,rgba(8,14,31,.76),rgba(8,14,31,.43))}.chapter.first{min-height:115vh;padding-bottom:13vh}.first .copy{width:100%}.chapter.right{justify-content:flex-start}.chapter.center{min-height:95vh}.chapter.center .copy{width:100%}.chapter h1{font-size:clamp(3.5rem,17vw,6rem)}.chapter h2{font-size:clamp(2.7rem,13vw,4.5rem)}.chapter-no{bottom:18px}.chapter.right .chapter-no{left:22px;right:auto}.end .copy{padding:25px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain{display:none}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--night)}body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}.grain{position:fixed;inset:0;z-index:8;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");mix-blend-mode:screen}.topbar{position:fixed;z-index:20;top:0;left:0;width:100%;padding:20px clamp(20px,5vw,76px);display:flex;justify-content:space-between;align-items:center;background:linear-gradient(180deg,rgba(7,11,24,.75),transparent);pointer-events:none}.brand{pointer-events:auto;font-weight:850;letter-spacing:-.07em;font-size:1.35rem}.brand span{color:var(--cyan)}.topmeta{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:#c2cee7}.progress{position:fixed;z-index:21;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--rose));box-shadow:0 0 16px var(--cyan)}#crystalScene{position:fixed;inset:0;z-index:0;pointer-events:none}#crystalScene canvas{display:block;width:100%;height:100%}.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(64,104,170,.12),transparent 48%),linear-gradient(180deg,rgba(7,11,24,.05),rgba(7,11,24,.48))}.story{position:relative;z-index:2}.chapter{min-height:112vh;display:flex;align-items:center;padding:12vh clamp(22px,9vw,140px);position:relative}.chapter .copy{width:min(440px,44vw);padding:24px 26px;border:1px solid rgba(205,232,255,.2);border-radius:18px;background:linear-gradient(135deg,rgba(169,218,255,.11),rgba(120,126,205,.045));box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 22px 80px rgba(0,0,0,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.chapter.right{justify-content:flex-end}.chapter.center{justify-content:center;text-align:center;min-height:105vh}.chapter.center .copy{width:min(650px,80vw)}.chapter.first{min-height:115vh;align-items:flex-end;padding-bottom:12vh}.eyebrow{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);font-weight:750}.chapter h1,.chapter h2{letter-spacing:-.075em;line-height:.98;margin:15px 0 18px;font-weight:600}.chapter h1{font-size:clamp(3.3rem,7.4vw,7.8rem);max-width:760px}.chapter h2{font-size:clamp(2.5rem,5.4vw,5.4rem)}.chapter p{color:#c1cce2;font-size:clamp(.95rem,1.2vw,1.1rem);max-width:570px}.first .copy{width:min(390px,34vw);padding:18px 20px;background:linear-gradient(110deg,rgba(7,13,29,.34),rgba(7,13,29,.08));border-color:rgba(202,237,255,.07);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}.first h1{font-size:clamp(2.5rem,4.2vw,4.6rem);margin:10px 0 12px}.first p{font-size:.92rem;line-height:1.5}.first .eyebrow{font-size:.58rem}.subline{font-size:.72rem!important;letter-spacing:.16em;text-transform:uppercase;color:#a8bad8!important}.scrollhint{display:inline-flex;gap:12px;align-items:center;margin-top:22px;color:#d4e3f8;font-size:.72rem;letter-spacing:.13em;text-transform:uppercase}.scrollhint i{display:inline-block;width:35px;height:1px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}.equation{margin-top:18px;padding:14px 16px;border-radius:12px;background:rgba(4,9,22,.48);border:1px solid rgba(191,223,255,.15);font:clamp(.92rem,1.5vw,1.15rem) Georgia,serif;color:#d9eaff;overflow-wrap:anywhere}.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.tagrow span{border:1px solid rgba(190,224,255,.22);border-radius:30px;padding:5px 10px;color:#c4d4ed;font-size:.68rem;background:rgba(158,201,255,.06)}.chapter-no{position:absolute;bottom:35px;left:clamp(22px,5vw,76px);font-size:.65rem;letter-spacing:.18em;color:#7183a7}.chapter.right .chapter-no{left:auto;right:clamp(22px,5vw,76px)}.end{min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 25px}.end .copy{width:min(680px,90vw);padding:38px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(140deg,rgba(146,213,255,.14),rgba(174,135,255,.08),rgba(255,160,190,.07));backdrop-filter:blur(20px);box-shadow:inset 0 1px rgba(255,255,255,.2),0 30px 90px #0005}.end h2{font-size:clamp(2.8rem,6vw,5rem);letter-spacing:-.07em;line-height:.98;margin:14px 0}.end p{color:var(--muted)}.end a{display:inline-block;margin-top:18px;padding:12px 18px;border-radius:99px;border:1px solid rgba(173,227,255,.4);background:rgba(129,206,255,.1);font-size:.8rem}.footnote{position:relative;z-index:2;padding:20px clamp(20px,5vw,76px) 35px;color:#7e8eae;font-size:.7rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.fallback{position:fixed;inset:0;z-index:1;display:none;place-items:center}.fallback .poly{width:min(48vw,420px);aspect-ratio:1;clip-path:polygon(50% 0,91% 22%,100% 68%,62% 100%,12% 82%,0 34%);background:linear-gradient(135deg,rgba(141,244,240,.28),rgba(118,170,255,.12),rgba(184,160,255,.28));border:1px solid #fff;filter:drop-shadow(0 0 35px #8df4f066)}@media(max-width:700px){.topmeta{display:none}.chapter{min-height:100vh;padding:14vh 18px 12vh;align-items:flex-end}.chapter .copy{width:min(100%,500px);padding:20px;background:linear-gradient(135deg,rgba(8,14,31,.76),rgba(8,14,31,.43))}.chapter.first{min-height:115vh;padding-bottom:13vh}.first .copy{width:100%}.chapter.right{justify-content:flex-start}.chapter.center{min-height:95vh}.chapter.center .copy{width:100%}.chapter h1{font-size:clamp(3.5rem,17vw,6rem)}.chapter h2{font-size:clamp(2.7rem,13vw,4.5rem)}.chapter-no{bottom:18px}.chapter.right .chapter-no{left:22px;right:auto}.end .copy{padding:25px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.grain{display:none}}
 
 </style>
 </head>
@@ -49,148 +49,192 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
 const host=document.getElementById('crystalScene');
 try {
-  const scene=new THREE.Scene();
-  scene.fog=new THREE.FogExp2(0x070b18,.018);
-  const camera=new THREE.PerspectiveCamera(36,innerWidth/innerHeight,.1,100);
-  camera.position.set(0,0,10.5);
+ const scene=new THREE.Scene();
+ scene.fog=new THREE.FogExp2(0x070b18,.012);
+ const camera=new THREE.PerspectiveCamera(34,innerWidth/innerHeight,.1,100);
+ camera.position.set(0,.1,11.8);
+ const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ renderer.toneMappingExposure=1.18;
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ host.appendChild(renderer.domElement);
 
-  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-  renderer.setSize(innerWidth,innerHeight);
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.12;
-  renderer.outputColorSpace=THREE.SRGBColorSpace;
-  host.appendChild(renderer.domElement);
+ scene.add(new THREE.HemisphereLight(0xdceeff,0x111827,1.7));
+ const key=new THREE.DirectionalLight(0xe9fbff,3.1); key.position.set(-4,6,8); scene.add(key);
+ const cyan=new THREE.PointLight(0x70e9ed,34,24); cyan.position.set(-4,2,5); scene.add(cyan);
+ const violet=new THREE.PointLight(0x8878ff,28,22); violet.position.set(4,-1,3); scene.add(violet);
+ const rose=new THREE.PointLight(0xff9fca,12,16); rose.position.set(0,-4,-3); scene.add(rose);
 
-  scene.add(new THREE.HemisphereLight(0xd9eaff,0x111827,2.0));
-  const key=new THREE.DirectionalLight(0xeaf6ff,3.4); key.position.set(-4,7,8); scene.add(key);
-  const cyan=new THREE.PointLight(0x53dce0,38,22); cyan.position.set(-5,2,4); scene.add(cyan);
-  const violet=new THREE.PointLight(0x8775ff,30,22); violet.position.set(5,-1,3); scene.add(violet);
-  const rim=new THREE.PointLight(0xff9dbd,18,18); rim.position.set(0,-5,-3); scene.add(rim);
+ const crystal=new THREE.Group(); scene.add(crystal);
+ const glassMat=new THREE.MeshPhysicalMaterial({
+   color:0x9bdde5,metalness:.08,roughness:.09,transmission:.72,thickness:.7,
+   ior:1.42,clearcoat:1,clearcoatRoughness:.08,transparent:true,opacity:.42,
+   side:THREE.DoubleSide
+ });
+ const glassEdgeMat=new THREE.LineBasicMaterial({color:0x9beef1,transparent:true,opacity:.5});
+ const bondMat=new THREE.LineBasicMaterial({color:0x8bc9dc,transparent:true,opacity:.62});
+ const atomMats=[
+  new THREE.MeshPhysicalMaterial({color:0xc9e4ed,metalness:.25,roughness:.16,clearcoat:1,clearcoatRoughness:.08,emissive:0x183b52,emissiveIntensity:.25}),
+  new THREE.MeshPhysicalMaterial({color:0x70c9d0,metalness:.22,roughness:.17,clearcoat:1,emissive:0x103b48,emissiveIntensity:.22}),
+  new THREE.MeshPhysicalMaterial({color:0xa99be0,metalness:.2,roughness:.17,clearcoat:1,emissive:0x30204f,emissiveIntensity:.2})
+ ];
+ const layers=[];
+ const layerN=3, W=5.2, D=3.35, NX=34, NZ=24;
+ const atomGeo=new THREE.IcosahedronGeometry(.055,2);
+ const glassGeo=new THREE.BufferGeometry();
+ const gridGeo=new THREE.BufferGeometry();
+ const allAtoms=[];
+ const atomGroups=[];
+ const gridLines=[];
+ const surfaces=[];
 
-  const crystal=new THREE.Group(); scene.add(crystal);
-  const lattice=new THREE.Group(); crystal.add(lattice);
-  const atomMaterials=[
-    new THREE.MeshPhysicalMaterial({color:0xc7d5df,metalness:.72,roughness:.24,clearcoat:.35,clearcoatRoughness:.22}),
-    new THREE.MeshPhysicalMaterial({color:0x6eafb5,metalness:.48,roughness:.28,clearcoat:.4}),
-    new THREE.MeshPhysicalMaterial({color:0x9b8ebc,metalness:.55,roughness:.25,clearcoat:.35})
-  ];
-  const bondMaterials=[
-    new THREE.MeshStandardMaterial({color:0x8195a7,metalness:.68,roughness:.32}),
-    new THREE.MeshStandardMaterial({color:0x548f99,metalness:.55,roughness:.34})
-  ];
-  const sphereGeometry=new THREE.SphereGeometry(1,28,20);
-  const bondGeometry=new THREE.CylinderGeometry(1,1,1,10,1,false);
-  const atoms=[], bonds=[];
-  const layers=[];
-  const layerCount=4, rows=7, cols=7, spacingX=.54, spacingZ=.48, layerGap=.78;
-
-  // A solid, layered atomic lattice: individually shaded atoms joined by short covalent bonds.
-  for(let layer=0;layer<layerCount;layer++){
-    const y=(layer-(layerCount-1)/2)*layerGap;
-    const layerGroup=new THREE.Group();
-    layerGroup.position.y=y;
-    lattice.add(layerGroup);
-    layers.push(layerGroup);
-    const positions=[];
-    for(let i=0;i<rows;i++){
-      for(let j=0;j<cols;j++){
-        const x=(i-(rows-1)/2)*spacingX+((j%2)*spacingX*.5);
-        const z=(j-(cols-1)/2)*spacingZ;
-        const type=(i+j+layer)%3;
-        const radius=type===0?.135:(type===1?.112:.12);
-        const atom=new THREE.Mesh(sphereGeometry,atomMaterials[type]);
-        atom.position.set(x,0,z);
-        atom.scale.setScalar(radius);
-        atom.castShadow=true;
-        layerGroup.add(atom);
-        positions.push({x,y:0,z,type});
-        atoms.push(atom);
-      }
-    }
-    // Nearest-neighbour links are cylinders, not glowing line segments.
-    const idx=(i,j)=>i*cols+j;
-    for(let i=0;i<rows;i++) for(let j=0;j<cols;j++){
-      const p=positions[idx(i,j)];
-      const neighbours=[];
-      if(i+1<rows) neighbours.push(positions[idx(i+1,j)]);
-      if(j+1<cols) neighbours.push(positions[idx(i,j+1)]);
-      if(i+1<rows && j>0) neighbours.push(positions[idx(i+1,j-1)]);
-      for(const q of neighbours){
-        const start=new THREE.Vector3(p.x,p.y,p.z);
-        const end=new THREE.Vector3(q.x,q.y,q.z);
-        const delta=end.clone().sub(start);
-        const length=delta.length();
-        const bond=new THREE.Mesh(bondGeometry,bondMaterials[(p.type+q.type)%2]);
-        bond.position.copy(start).add(end).multiplyScalar(.5);
-        bond.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());
-        bond.scale.set(.027,length*.5,.027);
-        layerGroup.add(bond);
-        bonds.push(bond);
-      }
-    }
+ // Three continuous, thin glass lamellae. Their surfaces flex gently rather than
+ // behaving like rigid plates; atomic sites are embedded in each sheet.
+ for(let l=0;l<layerN;l++){
+  const group=new THREE.Group(); crystal.add(group); layers.push(group);
+  const positions=[],indices=[];
+  for(let iz=0;iz<=NZ;iz++) for(let ix=0;ix<=NX;ix++){
+   const x=(ix/NX-.5)*W, z=(iz/NZ-.5)*D;
+   positions.push(x,0,z);
+   if(ix<NX&&iz<NZ){
+    const a=iz*(NX+1)+ix,b=a+1,c=a+NX+1,d=c+1;
+    indices.push(a,c,b,b,c,d);
+   }
   }
+  const geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geo.setIndex(indices); geo.computeVertexNormals();
+  const sheet=new THREE.Mesh(geo,glassMat.clone());
+  sheet.material.opacity=.27;
+  group.add(sheet); surfaces.push({geo,base:Float32Array.from(positions),layer:l});
 
-  // Subtle inter-layer registry offsets make the stacked crystal legible in 3D.
+  const edgePts=[];
+  const corners=[[-W/2,0,-D/2],[W/2,0,-D/2],[W/2,0,D/2],[-W/2,0,D/2],[-W/2,0,-D/2]];
+  corners.forEach(p=>edgePts.push(new THREE.Vector3(...p)));
+  const edge=new THREE.Line(new THREE.BufferGeometry().setFromPoints(edgePts),glassEdgeMat);
+  group.add(edge);
+
+  const linePos=[];
+  // Fine, continuous lattice paths: two families of gently curved filaments.
+  for(let iz=0;iz<=NZ;iz+=3){
+   for(let ix=0;ix<=NX;ix++){
+    const x=(ix/NX-.5)*W,z=(iz/NZ-.5)*D;
+    linePos.push(x,0,z);
+   }
+  }
+  for(let ix=0;ix<=NX;ix+=3){
+   for(let iz=0;iz<=NZ;iz++){
+    const x=(ix/NX-.5)*W,z=(iz/NZ-.5)*D;
+    linePos.push(x,0,z);
+   }
+  }
+  const lgeo=new THREE.BufferGeometry();
+  lgeo.setAttribute('position',new THREE.Float32BufferAttribute(linePos,3));
+  const latticeLines=new THREE.LineSegments(lgeo,bondMat.clone());
+  group.add(latticeLines); gridLines.push({geo:lgeo,base:Float32Array.from(linePos),layer:l});
+
+  const atoms=new THREE.Group(); group.add(atoms); atomGroups.push(atoms);
+  for(let iz=1;iz<8;iz++) for(let ix=1;ix<10;ix++){
+   const x=(ix/10-.5)*W,z=(iz/8-.5)*D;
+   const type=(ix+iz+l)%3;
+   const atom=new THREE.Mesh(atomGeo,atomMats[type]);
+   atom.position.set(x,0,z); atom.scale.setScalar(type===0?1:.82);
+   atoms.add(atom); allAtoms.push({atom,x,z,layer:l,phase:(ix*7+iz*3+l)*.47});
+  }
+ }
+
+ // Delicate connecting filaments between adjacent sheets.
+ const interLinks=[];
+ for(let l=0;l<layerN-1;l++){
+  for(let i=0;i<16;i++){
+   const x=-2.1+(i%8)*.6,z=-1.2+Math.floor(i/8)*2.4;
+   const pts=[new THREE.Vector3(x,0,z),new THREE.Vector3(x+.07,0,z+.05)];
+   const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x8adce6,transparent:true,opacity:.2}));
+   line.userData={x,z,layer:l}; crystal.add(line); interLinks.push(line);
+  }
+ }
+
+ let target=0,progress=0,mouseX=0,mouseY=0;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
+ function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  target=max>0?scrollY/max:0;
+  document.getElementById('progress').style.width=(target*100)+'%';
+ }
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ addEventListener('pointermove',e=>{
+  mouseX=(e.clientX/innerWidth-.5)*.18;
+  mouseY=(e.clientY/innerHeight-.5)*.12;
+ },{passive:true});
+
+ function animate(t){
+  requestAnimationFrame(animate);
+  progress+=(target-progress)*.055;
+  const unfold=smooth(.025,.22,progress);
+  const detail=smooth(.20,.58,progress);
+  const deep=smooth(.53,.82,progress);
+  const time=t*.001;
+  crystal.rotation.y=.14+mouseX+Math.sin(time*.18)*.025+detail*.18;
+  crystal.rotation.x=-.08+mouseY+Math.sin(time*.23)*.018;
+  crystal.position.x=.5-detail*.28;
+  crystal.position.y=.05+Math.sin(time*.32)*.035;
+  crystal.scale.setScalar(1.02+detail*.55+deep*.2);
+  camera.position.z=11.8-detail*3.6-deep*1.8;
+  camera.position.x+=(mouseX*1.3-camera.position.x)*.025;
+  camera.position.y+=(-mouseY-camera.position.y)*.025;
+  camera.lookAt(0,0,0);
+
   layers.forEach((layer,i)=>{
-    layer.rotation.y=(i%2===0?-.035:.035);
-    layer.position.x=(i%2===0?-.08:.08);
-    layer.position.z=(i%2===0?.035:-.035);
+   const mid=(i-1);
+   const rest=mid*.58;
+   const separation=mid*(.58+unfold*.32+detail*.34+deep*.18);
+   layer.position.y=rest+(separation-rest);
+   layer.rotation.z=mid*(.012+unfold*.035+detail*.055);
+   layer.rotation.x=mid*(.008+detail*.025);
   });
-
-  // A restrained crystalline substrate gives the atom stack a physical base.
-  const baseGeo=new THREE.CylinderGeometry(2.45,2.45,.16,6,1,false);
-  const baseMat=new THREE.MeshPhysicalMaterial({color:0x182536,metalness:.62,roughness:.31,clearcoat:.5});
-  const base=new THREE.Mesh(baseGeo,baseMat);
-  base.rotation.y=Math.PI/6;
-  base.position.y=-1.72;
-  crystal.add(base);
-
-  let target=0,progress=0,mouseX=0,mouseY=0;
-  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
-  function onScroll(){
-    const max=document.documentElement.scrollHeight-innerHeight;
-    target=max>0?scrollY/max:0;
-    document.getElementById('progress').style.width=(target*100)+'%';
-  }
-  addEventListener('scroll',onScroll,{passive:true}); onScroll();
-  addEventListener('pointermove',e=>{
-    mouseX=(e.clientX/innerWidth-.5)*.22;
-    mouseY=(e.clientY/innerHeight-.5)*.16;
-  },{passive:true});
-
-  function animate(t){
-    requestAnimationFrame(animate);
-    progress+=(target-progress)*.045;
-    const focus=clamp(progress/.2,0,1);
-    crystal.visible=true;
-    crystal.rotation.y=.18+progress*.65+mouseX;
-    crystal.rotation.x=-.12+mouseY+Math.sin(t*.00018)*.018;
-    crystal.position.y=.12+Math.sin(t*.00032)*.045;
-    const scale=1.12+focus*.55;
-    crystal.scale.setScalar(scale);
-    // Layers separate only slightly as the reader moves deeper into the structure.
-    layers.forEach((layer,i)=>{
-      const spread=(i-(layerCount-1)/2)*.035*focus;
-      layer.position.y=(i-(layerCount-1)/2)*layerGap+spread;
-    });
-    camera.position.x+=(mouseX*1.4-camera.position.x)*.018;
-    camera.position.y+=(-mouseY*1.1-camera.position.y)*.018;
-    camera.position.z=10.5-focus*1.05;
-    camera.lookAt(0,0,0);
-    renderer.render(scene,camera);
-  }
-  animate(0);
-
-  addEventListener('resize',()=>{
-    camera.aspect=innerWidth/innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(innerWidth,innerHeight);
-    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  // Glass sheets breathe and flex by a few microns; the lattice follows the same deformation.
+  surfaces.forEach(({geo,base,layer:l})=>{
+   const attr=geo.attributes.position;
+   const offset=(l-1)*.12;
+   for(let i=0;i<attr.count;i++){
+    const x=base[i*3],z=base[i*3+2];
+    const wave=Math.sin(x*1.05+time*.8+l*.65)*Math.cos(z*1.3-time*.55)*(.025+unfold*.035);
+    attr.setY(i,wave+offset*unfold*.05);
+   }
+   attr.needsUpdate=true;geo.computeVertexNormals();
   });
+  gridLines.forEach(({geo,base,layer:l})=>{
+   const attr=geo.attributes.position;
+   for(let i=0;i<attr.count;i++){
+    const x=base[i*3],z=base[i*3+2];
+    attr.setY(i,Math.sin(x*1.05+time*.8+l*.65)*Math.cos(z*1.3-time*.55)*(.025+unfold*.035));
+   }
+   attr.needsUpdate=true;
+  });
+  allAtoms.forEach(({atom,x,z,layer:l,phase})=>{
+   const wave=Math.sin(x*1.05+time*.8+l*.65)*Math.cos(z*1.3-time*.55);
+   atom.position.y=wave*(.025+unfold*.035);
+   const pulse=1+.045*Math.sin(time*1.4+phase);
+   atom.scale.setScalar((.82+(l%2)*.12)*pulse*(1+deep*.08));
+  });
+  interLinks.forEach(line=>{
+   const {x,z,layer:l}=line.userData;
+   line.position.y=(l-.5)*(.58+unfold*.32+detail*.34+deep*.18);
+   line.material.opacity=.14+unfold*.18;
+  });
+  renderer.render(scene,camera);
+ }
+ animate(0);
+ addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ });
 }catch(e){
-  document.getElementById('fallback').style.display='grid';
-  console.error('3D crystal unavailable',e);
+ document.getElementById('fallback').style.display='grid';
+ console.error('Crystal rendering unavailable',e);
 }
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>

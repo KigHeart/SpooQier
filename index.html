@@ -92,7 +92,7 @@ const dustGeo=new THREE.BufferGeometry(),dustN=650,dustPos=new Float32Array(dust
 let target=0,progress=0,mouseX=0,mouseY=0;const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function onScroll(){const max=document.documentElement.scrollHeight-innerHeight;target=max>0?scrollY/max:0;document.getElementById("progress").style.width=(target*100)+"%";const chip=document.querySelector("#chipBackdrop svg");const wrap=document.getElementById("chipBackdrop");const p=clamp(target/.19,0,1);const zoom=1+Math.pow(p,1.55)*4.25;chip.style.transform="scale("+zoom.toFixed(3)+")";chip.style.opacity=String(1-Math.pow(p,1.4));wrap.style.opacity=String(1-Math.pow(p,1.15));}addEventListener('scroll',onScroll,{passive:true});onScroll();
 addEventListener('pointermove',e=>{mouseX=(e.clientX/innerWidth-.5)*.35;mouseY=(e.clientY/innerHeight-.5)*.25},{passive:true});
-function animate(t){requestAnimationFrame(animate);progress+=(target-progress)*.055;const s=progress*7;const chapter=Math.floor(s),mix=s-chapter;
+function animate(t){requestAnimationFrame(animate);progress+=(target-progress)*.055;root.visible=progress>.075;const s=progress*7;const chapter=Math.floor(s),mix=s-chapter;
 root.rotation.y=.16+progress*1.35+mouseX*.35;root.rotation.x=.12+mouseY*.3+Math.sin(t*.00025)*.035;
 root.position.y=Math.sin(t*.00045)*.12;
 const scale=1.02+Math.sin(progress*Math.PI)*.2;root.scale.setScalar(scale);
